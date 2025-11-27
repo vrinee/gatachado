@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gatachado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    {% if upload == True %}
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="imagem" accept=".jpg,.jpeg,.png,.gif,.bmp,.webp" required>
+        <button type="submit">Enviar Imagem</button>
+    </form>
+    {% endif %}
+    {% if resultado %}
+    <div class="resultado">
+        <h2>Imagem Processada!!</h2>
+        <img src="{{ url_for('static', filename='uploaded_image.png') }}" alt="Imagem Processada">
+        <p>{{ resultado|safe }}</p>
+        <button onclick="window.location.href='/'">Processar Outra Imagem</button>
+    </div>
+    {% endif %}
+</body>
+</html>
